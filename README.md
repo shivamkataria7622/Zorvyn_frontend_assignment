@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# FinDash - Financial Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive, and beautifully designed Financial Dashboard mock application built with React, Vite, TypeScript, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## 🌟 Overview
+This project is a localized financial dashboard that demonstrates how to manage complex UI states, visualizations, and role-based permissions entirely on the frontend. It was designed with a heavy emphasis on premium aesthetics, micro-interactions, and flawless responsiveness across all devices. 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
+- **Role-Based Access Control (RBAC):** Simulate different access tiers seamlessly. Admins can add, edit, and delete transactions. Viewers are restricted to a read-only analytics view.
+- **Data Visualization:** Interactive Area charts and Donut charts dynamically rendered using `recharts`.
+- **Persistent State Management:** Real-time metrics powered by a `zustand` global store. Preferences and transactions are securely saved via local storage persistence.
+- **Smart Insights:** Automatic contextual breakdowns (e.g., highlighting highest spending categories).
+- **Responsive Layout:** A modular interface utilizing standard Tailwind CSS practices. Features a smart sidebar that transitions to a bottom/mobile menu system on smaller screen dimensions.
+- **Dark Mode Support:** Integrated `next-themes` setup working cleanly with Tailwind's class strategy.
 
-## React Compiler
+## 🛠 Tech Stack
+- React 19 + Vite
+- TypeScript
+- Tailwind CSS v4
+- Zustand (Global State + Persistence)
+- Recharts (Data Visualization)
+- Shadcn UI Elements + Lucide React (Icons)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📦 Setup Instructions
 
-## Expanding the ESLint configuration
+1. **Clone & Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+2. **Start the Development Server**
+   ```bash
+   npm run dev
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+3. **Production Build**
+   ```bash
+   npm run build
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🧠 Architectural Decisions
+- **Zustand over Redux:** Chosen for its lightweight footprint and native hook integration. It prevents boilerplate bloat for a frontend-only SPA while offering excellent LocalStorage persistence pipelines out of the box.
+- **Component Modularity:** Divided the UI into isolated blocks (`Charts.tsx`, `SummaryCards.tsx`, `TransactionTable.tsx`) so Recharts/Table re-renders do not affect the main layout shell.
+- **Tailwind v4:** Utilized the newest Tailwind engine for maximum performance without heavy configuration files.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🚧 Edge Cases Handled
+- **Empty States:** Gracefully degrades table views if all transactions are filtered out or deleted.
+- **Form Safeguards:** Admin mutation modals (Add/Edit) enforce number casting to prevent NaN crashes inside charts.
+- **Persisted Role Swaps:** Keeps your preferred demo profile active on page reload so testing remains fluid.

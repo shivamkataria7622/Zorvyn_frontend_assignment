@@ -1,0 +1,45 @@
+
+F:\Zorvyn_frontend_assignment\src\components\dashboard\Charts.tsx
+  105:18  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  108:38  error    Unexpected any. Specify a different type                                                               @typescript-eslint/no-explicit-any
+  140:18  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  142:38  error    Unexpected any. Specify a different type                                                               @typescript-eslint/no-explicit-any
+
+F:\Zorvyn_frontend_assignment\src\components\layout\DashboardLayout.tsx
+  85:16  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+F:\Zorvyn_frontend_assignment\src\components\layout\DashboardLayout.tsx:85:16
+  83 |           <div className="px-4 py-6 flex flex-col justify-between h-[calc(100vh-4rem)]">
+  84 |             <nav className="space-y-6">
+> 85 |               <NavLinks />
+     |                ^^^^^^^^ This component is created during render
+  86 |             </nav>
+  87 |
+  88 |             <div className="space-y-4">
+
+F:\Zorvyn_frontend_assignment\src\components\layout\DashboardLayout.tsx:32:20
+  30 |   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+  31 |
+> 32 |   const NavLinks = () => (
+     |                    ^^^^^^^
+> 33 |     <>
+     | ^^^^^^
+> 34 |       <div className="space-y-1">
+     …
+     | ^^^^^^
+> 48 |     </>
+     | ^^^^^^
+> 49 |   );
+     | ^^^^ The component is created during render here
+  50 |
+  51 |   return (
+  52 |     <div className="min-h-screen bg-background">  react-hooks/static-components
+
+F:\Zorvyn_frontend_assignment\src\components\transactions\AddTransactionModal.tsx
+  100:57  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 6 problems (4 errors, 2 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+
